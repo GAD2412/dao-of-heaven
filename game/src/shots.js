@@ -5,7 +5,8 @@ import { applyAction, beginMatch } from './engine/rules.js';
 import { createMatch, mulligan } from './engine/state.js';
 import { chooseAction, chooseMulligan, PERSONAS } from './ai/ai.js';
 import { mountBattle } from './ui/battle.js';
-import { resultScreen, titleScreen } from './ui/screens.js';
+import { resultScreen } from './ui/result_screen.js';
+import { titleScreen } from './ui/title_screen.js';
 
 const sectOf = (id) => SECTS.find((s) => s.id === id);
 

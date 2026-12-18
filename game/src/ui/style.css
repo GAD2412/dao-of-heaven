@@ -235,3 +235,6 @@ h2.ph { margin: 0 0 8px; font-size: 32px; color: var(--gold); letter-spacing: 3p
 .hintbubble b { color: #8a1f10; margin-right: 6px; } .hintbubble button { float: right; margin-left: 8px; }
 
 .rewardscr { background: radial-gradient(circle at 50% 40%, rgba(4,10,9,.35), rgba(2,6,5,.7)); }
+
+.bar .btn { white-space: nowrap; } .bar .btn.big { padding: 10px 22px; font-size: 24px; }
+.bar .foes .btn.small { padding: 4px 9px; }

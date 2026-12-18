@@ -2,7 +2,11 @@
 import { SECTS, sectDeck, validateDeck } from './data/decks.js';
 import { ENCOUNTERS, campaignDeckProblems, claimReward, encounterDeck, newCampaign, recordWin, rewardChoices } from './data/campaign.js';
 import { mountBattle, runMulligan, setupMatch } from './ui/battle.js';
-import { backdrop, resultScreen, rulesModal, sectScreen, soundControls, titleScreen } from './ui/screens.js';
+import { backdrop, soundControls } from './ui/chrome.js';
+import { titleScreen } from './ui/title_screen.js';
+import { sectScreen } from './ui/sect_screen.js';
+import { resultScreen } from './ui/result_screen.js';
+import { rulesModal } from './ui/rules_modal.js';
 import { campaignMap, campaignStart, rewardScreen } from './ui/campaign_ui.js';
 import { deckBuilder } from './ui/deckbuilder.js';
 import { loadSave, updateSave } from './save.js';
@@ -41,7 +45,7 @@ export const app = {
   },
 
   pickSect(picked) {
-    show(sectScreen({ picked, onBack: () => app.title(), onStart: (o) => app.freeDuel(o) }));
+    show(sectScreen({ picked, decks: loadSave().decks.filter((d) => validateDeck(d.cards).length === 0), onBack: () => app.title(), onStart: (o) => app.freeDuel(o) }));
   },
 
   /** A single duel outside the campaign. */
