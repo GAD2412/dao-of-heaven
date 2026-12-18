@@ -9,6 +9,7 @@ import { cycleWheel } from './cycle.js';
 import { ELEMENT_INFO, reactionFor } from '../engine/wuxing.js';
 import { REALMS } from '../data/cards.js';
 import { sfx } from './audio.js';
+import { nextHint } from './tutorial.js';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const FOE = 1;
@@ -25,6 +26,8 @@ export function mountBattle(root, opts) {
   const persona = PERSONAS[opts.sects[FOE]] ?? PERSONAS.default;
   const level = opts.level ?? 1;
   const delay = (ms) => sleep(ms * (opts.speed ?? 1));
+  const seenHints = new Set();
+  let hint = null;
 
   // ---------- rendering ----------
   function laneSlotKind(lane) {
@@ -214,6 +217,14 @@ export function mountBattle(root, opts) {
     btns.appendChild(row);
     side.appendChild(btns);
     view.appendChild(side);
+    if (opts.tutorial && s === state && s.winner === null) {
+      const h = hint ?? (hint = nextHint(state, ui, seenHints));
+      if (h) {
+        const b = el('div', 'hintbubble', `<b>Tutorial</b> ${esc(h.text)} <button class="btn small">Got it</button>`);
+        b.querySelector('button').onclick = () => { seenHints.add(h.id); hint = null; render(); };
+        view.appendChild(b);
+      }
+    }
     ui.sel = keepSel === sel ? ui.sel : sel;
     bindHover();
   }

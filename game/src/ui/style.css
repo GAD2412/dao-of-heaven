@@ -230,3 +230,6 @@ h2.ph { margin: 0 0 8px; font-size: 32px; color: var(--gold); letter-spacing: 3p
 .db-els { display: flex; gap: 10px; align-items: center; font-size: 13px; flex-wrap: wrap; } .db-els span { display: inline-flex; align-items: center; gap: 3px; }
 .db-info { font-size: 12.5px; min-height: 58px; border: 1px solid rgba(243,207,114,.25); border-radius: 6px; padding: 4px 6px; } .db-info .tags { display: flex; gap: 4px; margin: 2px 0; flex-wrap: wrap; } .tag { font-size: 10.5px; border: 1px solid var(--bronze); border-radius: 8px; padding: 0 6px; color: var(--parch2); }
 .db-msg { font-size: 12.5px; max-height: 46px; overflow: auto; } .db-btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+
+.hintbubble { position: absolute; left: 176px; width: 560px; top: 432px; z-index: 45; background: linear-gradient(#f2e6c6, #d9c79a); color: #2a1d0c; border: 3px solid var(--gold); border-radius: 12px; padding: 8px 12px; font-size: 15px; line-height: 1.25; box-shadow: 0 8px 24px #000; }
+.hintbubble b { color: #8a1f10; margin-right: 6px; } .hintbubble button { float: right; margin-left: 8px; }

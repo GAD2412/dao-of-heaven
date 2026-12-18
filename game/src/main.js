@@ -37,7 +37,7 @@ export const app = {
 
   title() {
     const camp = loadSave().campaign;
-    show(titleScreen({ onDuel: () => app.pickSect(), onRules: openRules, onCampaign: () => app.campaign(), onDeck: () => app.freeDeck(), canContinue: !!camp }));
+    show(titleScreen({ onDuel: () => app.pickSect(), onRules: openRules, onCampaign: () => app.campaign(), onDeck: () => app.freeDeck(), onTutorial: () => app.tutorial(), canContinue: !!camp }));
   },
 
   pickSect(picked) {
@@ -63,8 +63,17 @@ export const app = {
     show(null);
     sfx.deal();
     current = mountBattle(stage, {
-      state, sects: cfg.sects, sectNames: cfg.sectNames, level: cfg.level, dealNext: true, showRules: openRules,
+      state, sects: cfg.sects, sectNames: cfg.sectNames, level: cfg.level, dealNext: true, showRules: openRules, tutorial: cfg.tutorial,
       onMenu: () => app.title(), onEnd: ({ winner }) => cfg.finish(winner, state),
+    });
+  },
+
+  /** A gentle first duel with contextual hints. */
+  tutorial() {
+    app.duel({
+      deckA: sectDeck('taichi'), deckB: sectDeck('alchemy'), sects: ['taichi', 'alchemy'], sectNames: ['Tai Chi Sect', 'Crimson Alchemy Sect'], names: ['You', 'Disciple Bo'],
+      level: 0, hp: [28, 20], tutorial: true,
+      finish: (winner, state) => stage.appendChild(resultScreen({ winner, state, sects: ['taichi', 'alchemy'], onRematch: () => app.tutorial(), onMenu: () => app.title() })),
     });
   },
 

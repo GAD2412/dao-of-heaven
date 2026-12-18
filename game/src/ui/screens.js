@@ -18,7 +18,7 @@ export function soundControls() {
   return d;
 }
 
-export function titleScreen({ onDuel, onRules, onCampaign, onDeck, canContinue }) {
+export function titleScreen({ onDuel, onRules, onCampaign, onDeck, onTutorial, canContinue }) {
   const v = el('div', 'screen title');
   v.innerHTML = `<div class="seal">道</div>
     <h1>DAO OF HEAVEN</h1><h2>Five Elements · Ten Thousand Paths</h2>
@@ -31,7 +31,8 @@ export function titleScreen({ onDuel, onRules, onCampaign, onDeck, canContinue }
   add('Begin Duel', onDuel);
   if (onCampaign) add(canContinue ? 'Continue Campaign' : 'Cultivation Campaign', onCampaign, 'alt');
   const row = el('div'); row.style.cssText = 'display:flex;gap:10px';
-  const rb = el('button', 'btn alt', 'How to Play'); rb.onclick = () => { sfx.click(); onRules(); };
+  if (onTutorial) { const tb = el('button', 'btn alt', 'Tutorial Duel'); tb.onclick = () => { sfx.click(); onTutorial(); }; row.appendChild(tb); }
+  const rb = el('button', 'btn alt', 'Rules'); rb.onclick = () => { sfx.click(); onRules(); };
   row.appendChild(rb);
   if (onDeck) { const db = el('button', 'btn alt', 'Deck Builder'); db.onclick = () => { sfx.click(); onDeck(); }; row.appendChild(db); }
   menu.appendChild(row);
