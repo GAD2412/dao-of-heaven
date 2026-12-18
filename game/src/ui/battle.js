@@ -176,8 +176,8 @@ export function mountBattle(root, opts) {
     // my hand
     const hand = el('div', 'hand');
     const hs = s.players[0].hand;
-    const step = Math.min(104, (690 - 132) / Math.max(1, hs.length - 1));
-    const startX = (690 - (132 + step * (hs.length - 1))) / 2;
+    const step = Math.min(138, (760 - 132) / Math.max(1, hs.length - 1));
+    const startX = (760 - (132 + step * (hs.length - 1))) / 2;
     hs.forEach((id, i) => {
       const c = card(id);
       const can = s.active === 0 && s.winner === null && targetsFor(s, 0, i).length > 0 && !ui.busy;

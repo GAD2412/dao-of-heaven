@@ -48,13 +48,14 @@ export function unitTile(state, u) {
   const next = nextAscent(u);
   const d = el('div', `unit ${u.el} own${u.owner}`);
   d.dataset.uid = u.uid;
-  const gear = gearCards(u).map((g) => `<span class="gear" title="${esc(g.name)}: ${esc(g.text)}">${TYPES[g.type].glyph}</span>`).join('');
+  const gear = gearCards(u).map((g) => `<span class="gear ${g.type}" title="${esc(g.name)}: ${esc(g.text)}">${TYPES[g.type].glyph}</span>`).join('');
   const kws = unitKeywords(u);
   const ready = next && u.st.cult >= next.need && !u.st.seal && !u.st.demon;
+  const pct = next ? Math.min(100, Math.round((u.st.cult / next.need) * 100)) : 0;
   d.innerHTML = `
-    <div class="uart">${cardArt({ id: u.id, el: u.el })}</div>
+    <div class="uart">${cardArt({ id: u.id, el: u.el, type: u.type, realm: u.realm })}</div>
     <div class="uname">${esc(u.name)}</div>
-    <div class="urealm" title="${REALMS[u.realm - 1]}">${'★'.repeat(u.realm)}${next ? `<em class="${ready ? 'ready' : ''}" title="Breakthrough: ${next.need} Cultivation">⇧${u.st.cult}/${next.need}</em>` : ''}</div>
+    <div class="urealm" title="${REALMS[u.realm - 1]}"><span class="rtag">${'★'.repeat(u.realm)}</span> ${REALMS[u.realm - 1].split(' ')[0]}${next ? `<em class="${ready ? 'ready' : ''}" title="Breakthrough: ${next.need} Cultivation"><i style="width:${pct}%"></i><b>⇧${u.st.cult}/${next.need}</b></em>` : ''}</div>
     <div class="ustatus">${statusChips(u)}</div>
     <div class="ugear">${gear}${kws.length ? `<span class="kwdot" title="${kws.map((k) => KEYWORDS[k]).join('\n')}">${kws.length}✦</span>` : ''}</div>
     <div class="stat atk"><b>${atk}</b></div>

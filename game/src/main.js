@@ -98,6 +98,11 @@ export const app = {
 
   campaignMap() {
     const c = loadSave().campaign;
+    if (c.pendingReward?.choices?.length) {
+      const enc = ENCOUNTERS.find((e) => e.id === c.pendingReward.encId) ?? ENCOUNTERS[Math.max(0, c.progress - 1)];
+      show(rewardScreen({ choices: c.pendingReward.choices, collection: c.collection, enc, onPick: (id) => { updateSave((s) => { claimReward(s.campaign, id); }); app.campaignMap(); } }));
+      return;
+    }
     show(campaignMap({
       campaign: c, onBack: () => app.title(), onReset: () => { updateSave((s) => { s.campaign = null; }); app.campaign(); },
       onDeck: () => app.campaignDeck(),
@@ -125,14 +130,10 @@ export const app = {
       finish: (winner, state) => {
         if (winner === 0) {
           const cc = updateSave((s) => { recordWin(s.campaign, enc); }).campaign;
-          const choices = rewardChoices({ ...cc, progress: ENCOUNTERS.indexOf(enc) }, enc);
           const extra = enc.boss ? '<div class="wide" style="text-align:center;font-size:20px;color:var(--gold)">The Heavenly Sovereign is defeated: the Dao is yours. The road may be walked again with new decks.</div>' : '';
           stage.appendChild(resultScreen({
             winner, state, sects: [c.sect, enc.sect], extra, nextLabel: enc.boss ? 'Return to the road' : 'Claim a reward',
-            onNext: () => {
-              if (enc.boss) { app.campaignMap(); return; }
-              show(rewardScreen({ choices, collection: cc.collection, enc, onPick: (id) => { updateSave((s) => { claimReward(s.campaign, id); }); app.campaignMap(); } }));
-            },
+            onNext: () => { app.campaignMap(); },
             onRematch: () => app.encounter(enc), onMenu: () => app.campaignMap(),
           }));
         } else {

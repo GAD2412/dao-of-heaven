@@ -148,7 +148,7 @@ export const CARDS = [
   C({ id: 'wheel_turning', name: 'Turning of the Wheel', type: 'technique', pol: 'yang', cost: 1, need: 'lane',
     play: [{ do: 'vein', el: 'gen' }], text: 'Advance this vein along the generation cycle (always a generation reaction).' }),
   C({ id: 'overcoming_palm', name: 'Overcoming Palm', type: 'technique', pol: 'yin', cost: 2, need: 'lane',
-    play: [{ do: 'vein', el: 'over' }, { do: 'damage', to: 'foe', n: 1 }], text: 'Set this vein to the element that overcomes it (overcoming reaction), then deal 1 to the enemy here.' }),
+    play: [{ do: 'vein', el: 'over' }, { do: 'damage', to: 'foe', n: 2 }], text: 'Set this vein to the element that overcomes it (overcoming reaction), then deal 2 to the enemy here.' }),
   C({ id: 'soul_siphon', name: 'Soul-Siphon Art', type: 'technique', pol: 'yin', cost: 3, need: 'lane',
     play: [{ do: 'drain', n: 3 }], text: 'Deal 3 to the enemy unit here (or its master); your master heals 3.' }),
   C({ id: 'nether_curse', name: 'Nine Nether Curse', type: 'technique', pol: 'yin', cost: 2, need: 'foe',
@@ -158,9 +158,9 @@ export const CARDS = [
   C({ id: 'twin_fish', name: 'Twin Fish Scripture', type: 'manual', pol: null, cost: 1, need: 'allyCultivator',
     gear: { kw: ['harmonyShield'] }, text: 'Manual: whenever you gain Harmony, +1 Shield and +1 Cultivation.' }),
   C({ id: 'taichi_formation', name: 'Tai Chi Formation', type: 'formation', pol: null, cost: 2, need: 'lane',
-    aura: { harmony: [{ do: 'damage', to: 'foe', n: 2 }, { do: 'heal', to: 'ally', n: 2 }] }, text: 'Lane: whenever you gain Harmony, deal 2 to the enemy here and heal your unit here 2.' }),
+    aura: { harmony: [{ do: 'damage', to: 'foe', n: 3 }, { do: 'heal', to: 'ally', n: 3 }] }, text: 'Lane: whenever you gain Harmony, deal 3 to the enemy here and heal your unit here 3.' }),
   C({ id: 'five_elements_formation', name: 'Five Elements Formation', type: 'formation', pol: null, cost: 2, need: 'lane',
-    aura: { reactions: 2 }, text: 'Lane: this vein can react twice per round instead of once.' }),
+    aura: { reactions: 2, start: [{ do: 'heal', to: 'ally', n: 1 }, { do: 'add', to: 'ally', s: 'shield', n: 1 }] }, text: 'Lane: reacts twice/round; start of round, your unit here heals 1 and gains 1 Shield.' }),
 
   // ---------------- PILLS ----------------
   C({ id: 'qi_pill', name: 'Qi Gathering Pill', type: 'pill', el: 'wood', pol: 'yang', cost: 1, need: 'allyCultivator',

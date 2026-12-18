@@ -56,7 +56,13 @@ export function evaluate(state, me, persona = PERSONAS.default) {
   // Present board and hand (what I hold now counts a little: cards are potential).
   const cur = state.players[me];
   const opp = state.players[foe];
-  s += cur.hand.length * 0.5 + cur.tal.length * 2.6 * persona.trap + cur.pips * 0.8 * persona.harmony;
+  s += cur.hand.length * 0.5 + cur.tal.length * 2.6 * persona.trap + cur.pips * 0.95 * persona.harmony;
+  if (cur.surge) s += 1.6 * persona.harmony;
+  for (const u of cur.lanes) {
+    if (!u) continue;
+    const asc = card(u.id).ascend?.[u.asc];
+    if (asc && u.st.cult >= asc.need && !u.st.seal && !u.st.demon) s += 1.6;
+  }
   s -= opp.tal.length * 2.2;
   s += cur.fm.filter(Boolean).length * 1.8 * (persona.form ?? 1);
   s -= opp.fm.filter(Boolean).length * 1.8;
@@ -107,7 +113,7 @@ export function chooseAction(realState, me, { persona = PERSONAS.default, level 
   if (level === 0 && scored.length > 2 && rand(state) < 0.35) return scored[Math.min(scored.length - 1, 1 + Math.floor(rand(state) * 2))].a;
   const top = scored[0];
   // Hold Qi for talismans next round unless the action clearly helps.
-  if (top.a.t !== 'pass' && top.v < base + 0.25) return { t: 'pass' };
+  if (top.a.t !== 'pass' && top.v < base + 0.1) return { t: 'pass' };
   return top.a;
 }
 

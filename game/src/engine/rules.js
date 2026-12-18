@@ -86,12 +86,13 @@ function noteHarmony(state, p, c) {
   if (me.pips >= 3 && !me.harmonyDone) triggerHarmony(state, p);
 }
 
+const verb = (name, s, p) => (name === 'You' ? p : s);
 function triggerHarmony(state, p) {
   const me = state.players[p];
   me.pips = 0; me.harmonyDone = true; me.surge = true; me.stats.harmonies += 1;
   me.qi = Math.min(QI_CAP, me.qi + 1);
   emit(state, 'harmony', { p });
-  log(state, `${me.name} reaches Yin-Yang Harmony: +1 Qi, debuffs cleansed, next technique or pill empowered (+2).`, 'good', p);
+  log(state, `${me.name} ${verb(me.name, 'reaches', 'reach')} Yin-Yang Harmony: +1 Qi, debuffs cleansed, next technique or pill empowered (+2).`, 'good', p);
   for (const u of me.lanes) {
     if (!u) continue;
     cleanseOne(u);
@@ -116,7 +117,7 @@ export function applyAction(state, p, act) {
   me.stats.cards += 1;
   state.passes = 0;
   const lane = act.lane ?? 0;
-  log(state, `${me.name} plays ${c.name}.`, 'play', p);
+  log(state, `${me.name} ${verb(me.name, 'plays', 'play')} ${c.name}.`, 'play', p);
   emit(state, 'play', { p, id, lane });
   const surge = me.surge && (c.type === 'technique' || c.type === 'pill');
   if (surge) me.surge = false;
@@ -182,7 +183,8 @@ function attach(state, p, c, id, lane) {
 }
 
 function pass(state, p) {
-  log(state, `${state.players[p].name} passes.`, 'pass', p);
+  const n = state.players[p].name;
+  log(state, `${n} ${verb(n, 'passes', 'pass')}.`, 'pass', p);
   state.passes += 1;
   if (state.passes >= 2) { endRound(state); return state; }
   state.active = foeOf(p);
@@ -326,7 +328,7 @@ export function startRound(state) {
     pl.qi = Math.min(pl.maxQi + Math.min(2, pl.qi), QI_CAP);
     pl.harmonyDone = false;
     pl.surge = false;
-    if (state.round > 1 || p !== first) draw(state, p, 1);
+    if (state.round > 1) draw(state, p, 1);
     for (const u of pl.lanes) if (u && hasKw(u, 'bulwark')) gain(state, u, 'shield', 1);
     for (let l = 0; l < LANES; l += 1) {
       const fm = pl.fm[l];
@@ -334,7 +336,8 @@ export function startRound(state) {
     }
   }
   onRoundStart(state);
-  log(state, `Round ${state.round} begins. ${state.players[first].name} acts first.`, 'round');
+  const fn = state.players[first].name;
+  log(state, `Round ${state.round} begins. ${fn} ${verb(fn, 'acts', 'act')} first.`, 'round');
   emit(state, 'round', { round: state.round });
   sweep(state);
   checkWinner(state);
