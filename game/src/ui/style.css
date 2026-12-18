@@ -43,7 +43,7 @@ button { font-family: var(--serif); cursor: pointer; }
 .card .cost { position: absolute; left: -2px; top: -2px; width: 34px; height: 34px; border-radius: 0 0 14px 0; background: radial-gradient(circle at 30% 30%, #ffe9a0, #c8921f); color: #3a2205; font-size: 24px; font-weight: 900; display: flex; align-items: center; justify-content: center; z-index: 3; border: 2px solid #6b4a12; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
 .card .elb { position: absolute; right: 6px; top: 6px; z-index: 3; filter: drop-shadow(0 1px 2px rgba(0,0,0,.6)); }
 .card .cname { position: absolute; left: 6px; right: 6px; top: 90px; font-size: 14px; font-weight: 900; line-height: 1.05; color: #1d1408; height: 30px; display: flex; align-items: center; }
-.card .tline { position: absolute; left: 6px; right: 6px; top: 118px; font-size: 10px; font-weight: 700; color: #5a4020; display: flex; gap: 4px; align-items: center; white-space: nowrap; }
+.card .tline { position: absolute; left: 6px; right: 6px; top: 118px; font-size: 9px; white-space: nowrap; letter-spacing: -.1px; font-weight: 700; color: #5a4020; display: flex; gap: 4px; align-items: center; white-space: nowrap; }
 .card .tglyph { background: #3a2a14; color: var(--gold); border-radius: 3px; padding: 0 3px; font-size: 11px; }
 .pol { border-radius: 8px; padding: 0 5px; font-size: 9px; font-weight: 800; border: 1px solid; }
 .pol.yin { background: #2a1a4a; color: #d9c4ff; border-color: var(--yin); } .pol.yang { background: #5a3b0a; color: #ffe39a; border-color: var(--yang); }
@@ -131,7 +131,7 @@ button { font-family: var(--serif); cursor: pointer; }
 .tal.hidden { background: repeating-linear-gradient(135deg, #5a1a14 0 5px, #3e100c 5px 10px); border-color: #e0503a; color: #ffd0c0; box-shadow: 0 0 12px rgba(224,80,58,.45); }
 .tal.hidden b { font-size: 24px; color: #ffe39a; } .tal.empty { border: 2px dashed rgba(239,226,192,.25); color: rgba(239,226,192,.4); } .tal.revealed { background: #f4d96a; color: #7a1d0e; border-color: #8a5a12; }
 .tal.mine.hidden { box-shadow: 0 0 12px rgba(243,207,114,.5); border-color: var(--gold); }
-.enemyhand { position: absolute; left: 330px; top: -26px; width: 520px; height: 90px; display: flex; justify-content: center; }
+.enemyhand { position: absolute; left: 330px; top: -8px; width: 520px; height: 90px; display: flex; justify-content: center; }
 .enemyhand .cardback { position: absolute; top: 0; transform-origin: 50% -120%; }
 .hand { position: absolute; left: 268px; top: 522px; width: 760px; height: 190px; }
 .hand .card { position: absolute; top: 0; transition: transform .2s, top .2s, box-shadow .2s, left .25s; cursor: pointer; }

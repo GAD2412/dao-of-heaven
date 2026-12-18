@@ -31,9 +31,9 @@ export function resultScreen({ winner, state, sects, onRematch, onMenu, onNext, 
   if (win) {
     const highlights = state.log.filter((l) => ['vein', 'trap', 'good'].includes(l.kind)).slice(-4).map((l) => `<li>${esc(l.text)}</li>`).join('');
     const combos = [
-      me.stats.reactions ? `<b>${me.stats.reactions}</b> Vein reactions` : null,
-      me.stats.breakthroughs ? `<b>${me.stats.breakthroughs}</b> Breakthroughs` : null,
-      me.stats.harmonies ? `<b>${me.stats.harmonies}</b> Harmonies` : null,
+      me.stats.reactions ? `<b>${me.stats.reactions}</b> Vein ${me.stats.reactions === 1 ? 'reaction' : 'reactions'}` : null,
+      me.stats.breakthroughs ? `<b>${me.stats.breakthroughs}</b> ${me.stats.breakthroughs === 1 ? 'Breakthrough' : 'Breakthroughs'}` : null,
+      me.stats.harmonies ? `<b>${me.stats.harmonies}</b> ${me.stats.harmonies === 1 ? 'Harmony' : 'Harmonies'}` : null,
       me.stats.traps ? `<b>${me.stats.traps}</b> Talismans sprung` : null,
     ].filter(Boolean).join(' · ') || 'Decisive lane control';
     const closeTag = me.hp <= 10 ? '<span class="rbadge">Close Duel</span>' : me.hp >= 22 ? '<span class="rbadge">Dominant</span>' : '';
