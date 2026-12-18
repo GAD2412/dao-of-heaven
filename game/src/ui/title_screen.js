@@ -2,7 +2,9 @@
 import { cardFace, el } from './cards.js';
 import { elementBadge } from './art.js';
 import { ELEMENT_INFO, ELEMENTS } from '../engine/wuxing.js';
-import { CARD_BY_ID } from '../data/cards.js';
+import { CARD_BY_ID, CARDS, TYPES } from '../data/cards.js';
+import { SECTS } from '../data/decks.js';
+import { ENCOUNTERS } from '../data/campaign.js';
 import { sfx } from './audio.js';
 
 export function titleScreen({ onDuel, onRules, onCampaign, onDeck, onTutorial, canContinue }) {
@@ -10,6 +12,7 @@ export function titleScreen({ onDuel, onRules, onCampaign, onDeck, onTutorial, c
   v.innerHTML = `<div class="seal">道</div>
     <h1>DAO OF HEAVEN</h1><h2>Five Elements · Ten Thousand Paths</h2>
     <div class="sub">An ink-wash cultivation card duel. Shape the shared spirit veins. Break through. Ascend.</div>
+    <div class="counts">${CARDS.length} cards · ${Object.keys(TYPES).length} card types · ${SECTS.length} sects · ${ENCOUNTERS.length}-duel campaign</div>
     <div class="menu"></div>
     <div class="five">${ELEMENTS.map((e) => `<div class="fe">${elementBadge(e, 40)}<span>${ELEMENT_INFO[e].name}</span></div>`).join('')}</div>
     <div class="fan"></div>`;

@@ -66,6 +66,7 @@ export function deckBuilder(opts) {
             <button class="fchip ${f.el === 'none' ? 'on' : ''}" data-el="none" title="Neutral">道</button></div>
           <div class="chips">${['all', ...types].map((t) => `<button class="fchip ${f.type === t ? 'on' : ''}" data-type="${t}" title="${t === 'all' ? 'All types' : TYPES[t].name}">${t === 'all' ? 'All' : TYPES[t].glyph}</button>`).join('')}</div>
           <div class="chips cost">Qi ${['all', '1', '2', '3', '4', '5'].map((c) => `<button class="fchip ${f.cost === c ? 'on' : ''}" data-cost="${c}">${c === 'all' ? 'Any' : c === '5' ? '5+' : c}</button>`).join('')}</div>
+          <div class="db-count">${CARDS.filter(matches).length} of ${CARDS.length} cards shown${opts.collection ? ` · ${Object.keys(opts.collection).filter((id) => opts.collection[id] > 0).length} unique owned` : ' · full library'}</div>
         </div>
         <div class="db-grid"></div>
       </div>
