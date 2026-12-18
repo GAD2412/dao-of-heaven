@@ -22,7 +22,7 @@ function autoplay(state, ids, stop, levelOf = [1, 1]) {
 }
 
 function build(a, b, seed, first = 0) {
-  const state = createMatch(sectOf(a).cards, sectOf(b).cards, { seed, first, names: ['You', sectOf(b).name.split(' ').slice(0, 2).join(' ')] });
+  const state = createMatch(sectOf(a).cards, sectOf(b).cards, { seed, first, names: ['You', 'Rival'] });
   mulligan(state, 0, chooseMulligan(state, 0));
   mulligan(state, 1, chooseMulligan(state, 1));
   beginMatch(state);
@@ -34,7 +34,7 @@ export function runShot(name, params, app) {
   const a = params.get('a') ?? 'taichi';
   const b = params.get('b') ?? 'mechanism';
   const round = Number(params.get('round') ?? 4);
-  if (name === 'title') { app.show(titleScreen({ onDuel() {}, onRules() {}, onCampaign() {}, onDeck() {} })); return; }
+  if (name === 'title') { app.show(titleScreen({ onDuel() {}, onRules() {}, onCampaign() {}, onDeck() {}, onTutorial() {} })); return; }
   const ids = [a, b];
   if (name === 'battle') {
     const state = build(a, b, seed);

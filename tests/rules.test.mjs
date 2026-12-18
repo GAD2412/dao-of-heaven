@@ -53,6 +53,14 @@ test('wu xing: five generates, five overcomes, every ordered pair has one relati
   }
 });
 
+test('reaction text names the elements that actually changed (new element acts on old)', () => {
+  const cap = (e) => e[0].toUpperCase() + e.slice(1);
+  for (const o of ELEMENTS) for (const n of ELEMENTS) {
+    const rel = veinRelation(o, n);
+    if (rel === 'overcome' || rel === 'generate') assert.match(reactionFor(o, n).text, new RegExp(`^${cap(rel === 'overcome' ? n : o)} \\w+ ${cap(rel === 'overcome' ? o : n)}`), `${o}->${n}`);
+  }
+});
+
 test('qi: round 1 has 3, cost is paid, unaffordable plays are illegal, 2 unspent carry', () => {
   const s = board();
   assert.equal(s.players[0].qi, 3);

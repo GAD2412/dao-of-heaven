@@ -88,7 +88,7 @@ export function resultScreen({ winner, state, sects, onRematch, onMenu, onNext, 
   v.innerHTML = `<h1>${draw ? 'STALEMATE' : win ? 'VICTORY' : 'DEFEAT'}</h1>
     <h3>${draw ? 'Both masters fall at once.' : win ? `${esc(foe.name)} yields. Your Dao grows.` : `${esc(foe.name)} prevails. Meditate and return.`}</h3>
     <div class="stats">
-      <div><b>${state.round}</b>Rounds</div><div><b>${me.hp}</b>Your HP left</div><div><b>${me.stats.dealt}</b>Damage dealt</div><div><b>${me.stats.cards}</b>Cards played</div>
+      <div><b>${state.round}</b>Rounds</div><div><b>${Math.max(0, me.hp)}</b>Your HP left</div><div><b>${me.stats.dealt}</b>Damage dealt</div><div><b>${me.stats.cards}</b>Cards played</div>
       <div><b>${me.stats.reactions + foe.stats.reactions}</b>Vein reactions</div><div><b>${me.stats.breakthroughs}</b>Breakthroughs</div><div><b>${me.stats.harmonies}</b>Harmonies</div><div><b>${me.stats.traps + foe.stats.traps}</b>Talismans sprung</div>
       <div class="wide"><b style="font-size:15px;display:inline">Key moments</b><ul style="margin:4px 0 0 18px;padding:0">${moments || '<li>A quiet duel.</li>'}</ul></div>${extra ?? ''}
     </div>

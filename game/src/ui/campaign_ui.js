@@ -67,8 +67,8 @@ export function campaignMap({ campaign, onPlay, onDeck, onBack, onReset }) {
 }
 
 export function rewardScreen({ choices, collection, enc, onPick }) {
-  const v = el('div', 'screen result win');
-  v.innerHTML = `<h1 style="font-size:70px">VICTORY</h1><h3>${esc(enc.name)} is yours. Take one card from the spoils.</h3><div class="rewards"></div><p class="dim" style="margin-top:6px">It joins your collection (two copies at most per card). Then rebuild your deck from the road map.</p>`;
+  const v = el('div', 'screen result win rewardscr');
+  v.innerHTML = `<h1 style="font-size:70px">SPOILS</h1><h3>${esc(enc.name)} is yours. Take one card from the spoils.</h3><div class="rewards"></div><p class="dim" style="margin-top:6px">It joins your collection (two copies at most per card). Then rebuild your deck from the road map.</p>`;
   const row = v.querySelector('.rewards');
   for (const id of choices) {
     const w = el('div', 'rw');

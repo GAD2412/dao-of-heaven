@@ -49,7 +49,7 @@ export const app = {
     const foeId = foe === 'random' ? SECTS[Math.floor(Math.random() * SECTS.length)].id : foe;
     app.duel({
       deckA: deck ?? sectDeck(mine), deckB: sectDeck(foeId), sects: [mine, foeId], sectNames: [deck ? 'Your deck' : sectName(mine), sectName(foeId)],
-      names: ['You', sectName(foeId).split(' ').slice(0, 2).join(' ')], level, seed,
+      names: ['You', 'Rival'], level, seed,
       finish: (winner, state) => stage.appendChild(resultScreen({ winner, state, sects: [mine, foeId], onRematch: () => app.freeDuel({ mine, foe, level, deck }), onMenu: () => app.title() })),
     });
   },

@@ -8,22 +8,22 @@ export const MAX_ELEMENTS = 3;
 const D = (s) => s.trim().split(/\s+/).flatMap((tok) => { const [id, n] = tok.split('*'); return Array(Number(n ?? 1)).fill(id); });
 
 export const SECTS = [
-  { id: 'sword', name: 'Heavenly Sword Sect', glyph: '剑', el: 'metal', blurb: 'Stack Sword Intent, equip flying swords, pierce armor and finish with burst damage.',
+  { id: 'sword', short: 'Sword Sect', name: 'Heavenly Sword Sect', glyph: '剑', el: 'metal', blurb: 'Stack Sword Intent, equip flying swords, pierce armor and finish with burst damage.',
     plan: 'Strong: fast pressure, piercing. Weak: Water freezes, Earth shields stall it.',
     cards: D('iron_sleeve*2 wandering_blade*2 cold_peak_saint*2 white_tiger stone_gate*2 outer_disciple*2 gale_blades*2 swords_return flying_sword*2 sword_canon sword_formation rising_mountain golden_bell thunder_talisman bottleneck breaking_needle ward_talisman') },
-  { id: 'alchemy', name: 'Crimson Alchemy Sect', glyph: '丹', el: 'wood', blurb: 'Pills, regeneration and cultivation: keep a fragile cultivator alive until it breaks through.',
+  { id: 'alchemy', short: 'Alchemy Sect', name: 'Crimson Alchemy Sect', glyph: '丹', el: 'wood', blurb: 'Pills, regeneration and cultivation: keep a fragile cultivator alive until it breaks through.',
     plan: 'Strong: sustain, breakthroughs. Weak: Poison and Metal shut healing down.',
     cards: D('valley_herbalist*2 moss_hermit*2 thornback_boar*2 bronze_monk*2 ember_acolyte*2 blood_lotus stone_gate*2 qi_pill clay_golem restoration_pill spring_rain*2 evergreen_sutra jade_pendant bottleneck*2 tribulation_talisman foundation_pill') },
-  { id: 'nether', name: 'Nine Nether Sect', glyph: '冥', el: 'fire', blurb: 'Yin curses: poison, burn, inner demons and life drain. Wear the enemy down.',
+  { id: 'nether', short: 'Nether Sect', name: 'Nine Nether Sect', glyph: '冥', el: 'fire', blurb: 'Yin curses: poison, burn, inner demons and life drain. Wear the enemy down.',
     plan: 'Strong: attrition, control. Weak: cleansing, fast aggression.',
     cards: D('strangling_vines*2 moss_hermit*2 blood_lotus*2 ember_acolyte*2 crimson_fist phoenix_strike*2 blood_sea soul_banner nether_curse*2 soul_siphon*2 mist_dancer rogue_cultivator fox_kit sealing_talisman dispel_talisman blood_pill overcoming_palm') },
-  { id: 'beasts', name: 'Mountain of Myriad Beasts', glyph: '兽', el: 'earth', blurb: 'A pack of spirit beasts that grow stronger together; summon the Four Symbols by ritual.',
+  { id: 'beasts', short: 'Beast Mountain', name: 'Mountain of Myriad Beasts', glyph: '兽', el: 'earth', blurb: 'A pack of spirit beasts that grow stronger together; summon the Four Symbols by ritual.',
     plan: 'Strong: wide board, ritual titans. Weak: Fire burst and sealing.',
     cards: D('thornback_boar*2 frost_lynx*2 clay_golem*2 fox_kit*2 azure_dragon black_tortoise spring_rain*2 mirror_lake cloud_step rising_mountain*2 golden_bell jade_pendant qi_pill outer_disciple valley_herbalist stone_gate*2 restoration_pill') },
-  { id: 'mechanism', name: 'Heavenly Mechanism Pavilion', glyph: '机', el: 'water', blurb: 'Formations and hidden talismans: bait the enemy, then spring the trap.',
+  { id: 'mechanism', short: 'Mechanism Pavilion', name: 'Heavenly Mechanism Pavilion', glyph: '机', el: 'water', blurb: 'Formations and hidden talismans: bait the enemy, then spring the trap.',
     plan: 'Strong: counterplay, defense. Weak: reveal effects, slow starts.',
     cards: D('stone_gate*2 bronze_monk*2 clay_golem tide_warden*2 mist_dancer*2 iron_sleeve*2 wandering_blade suppression_array*2 taichi_formation thunder_talisman ward_talisman sealing_talisman mirror_lake outer_disciple sword_formation piercing_eye golden_bell wandering_blade') },
-  { id: 'taichi', name: 'Tai Chi Sect', glyph: '太', el: 'water', blurb: 'Alternate Yin and Yang for Harmony and ride elemental transitions between veins.',
+  { id: 'taichi', short: 'Tai Chi Sect', name: 'Tai Chi Sect', glyph: '太', el: 'water', blurb: 'Alternate Yin and Yang for Harmony and ride elemental transitions between veins.',
     plan: 'Strong: tempo, vein reactions. Weak: little raw power.',
     cards: D('mist_dancer*2 bronze_monk*2 ember_acolyte*2 stone_gate*2 frost_lynx*2 crimson_fist tide_warden phoenix_strike*2 mirror_lake*2 cloud_step wheel_turning overcoming_palm twin_fish taichi_formation tide_warden five_elements_formation nether_curse') },
 ];

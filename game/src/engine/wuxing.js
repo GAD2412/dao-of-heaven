@@ -43,11 +43,11 @@ export const REACTIONS = {
     wood: { name: 'Verdant Spring', text: 'Water nourishes Wood: heal your unit here 3, +1 Cultivation.', ops: [{ do: 'heal', to: 'ally', n: 3 }, { do: 'add', to: 'ally', s: 'cult', n: 1 }] },
   },
   overcome: {
-    wood: { name: 'Severing Edge', text: 'Metal cuts Wood: enemy unit here loses Regeneration and takes 2.', ops: [{ do: 'clear', to: 'foe', s: 'regen' }, { do: 'damage', to: 'foe', n: 2 }] },
-    earth: { name: 'Root Rupture', text: 'Wood breaks Earth: enemy unit here loses all Shield and takes 1.', ops: [{ do: 'clear', to: 'foe', s: 'shield' }, { do: 'damage', to: 'foe', n: 1 }] },
-    water: { name: 'Dam Binding', text: 'Earth dams Water: enemy unit here gets Weakness 2.', ops: [{ do: 'add', to: 'foe', s: 'weak', n: 2 }] },
-    fire: { name: 'Quench', text: 'Water quenches Fire: all Burn here is extinguished; enemy unit is Frozen.', ops: [{ do: 'clear', to: 'lane', s: 'burn' }, { do: 'add', to: 'foe', s: 'freeze', n: 1 }] },
-    metal: { name: 'Smelting', text: 'Fire melts Metal: enemy unit here loses Shield and gets Armor Break 2.', ops: [{ do: 'clear', to: 'foe', s: 'shield' }, { do: 'add', to: 'foe', s: 'armorBreak', n: 2 }] },
+    metal: { name: 'Severing Edge', text: 'Metal cuts Wood: enemy unit here loses Regeneration and takes 2.', ops: [{ do: 'clear', to: 'foe', s: 'regen' }, { do: 'damage', to: 'foe', n: 2 }] },
+    wood: { name: 'Root Rupture', text: 'Wood breaks Earth: enemy unit here loses all Shield and takes 1.', ops: [{ do: 'clear', to: 'foe', s: 'shield' }, { do: 'damage', to: 'foe', n: 1 }] },
+    earth: { name: 'Dam Binding', text: 'Earth dams Water: enemy unit here gets Weakness 2.', ops: [{ do: 'add', to: 'foe', s: 'weak', n: 2 }] },
+    water: { name: 'Quench', text: 'Water quenches Fire: all Burn here is extinguished; enemy unit is Frozen.', ops: [{ do: 'clear', to: 'lane', s: 'burn' }, { do: 'add', to: 'foe', s: 'freeze', n: 1 }] },
+    fire: { name: 'Smelting', text: 'Fire melts Metal: enemy unit here loses Shield and gets Armor Break 2.', ops: [{ do: 'clear', to: 'foe', s: 'shield' }, { do: 'add', to: 'foe', s: 'armorBreak', n: 2 }] },
   },
   resonance: { name: 'Resonance', text: 'Same element: your unit here gains 1 Shield and +1 Cultivation.', ops: [{ do: 'add', to: 'ally', s: 'shield', n: 1 }, { do: 'add', to: 'ally', s: 'cult', n: 1 }] },
 };
