@@ -309,7 +309,7 @@ export function masterArt(el, flip = false) {
 
 export function inkBackdrop() {
   return `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16332f"/><stop offset=".6" stop-color="#0b1816"/><stop offset="1" stop-color="#060c0b"/></linearGradient><radialGradient id="moon"><stop offset="0" stop-color="#f3e9ce" stop-opacity=".75"/><stop offset="1" stop-color="#f3e9ce" stop-opacity="0"/></radialGradient></defs>
-  <rect width="1280" height="720" fill="url(#bk)"/><circle cx="1090" cy="128" r="110" fill="url(#moon)"/><circle cx="1090" cy="128" r="34" fill="#f3e9ce" opacity=".72"/>
+  <rect width="1280" height="720" fill="url(#bk)"/><circle cx="1170" cy="250" r="110" fill="url(#moon)"/><circle cx="1170" cy="250" r="34" fill="#f3e9ce" opacity=".72"/>
   <path d="M0 520 L160 360 L300 450 L500 300 L700 460 L920 320 L1100 430 L1280 340 L1280 720 L0 720Z" fill="#06100e" opacity=".7"/>
   <path d="M0 600 Q240 520 520 580 T1040 540 T1280 560 L1280 720 L0 720Z" fill="#091814" opacity=".9"/></svg>`;
 }

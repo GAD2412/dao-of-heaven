@@ -186,7 +186,7 @@ export const CARDS = [
 
   // ---------------- RITUALS: breakthroughs ----------------
   C({ id: 'bottleneck', name: 'Break the Bottleneck', type: 'ritual', pol: 'yang', cost: 1, need: 'allyCultivator',
-    play: [{ do: 'ascend' }], text: 'Breakthrough: your cultivator advances a realm if its Cultivation meets the requirement (consumed).' }),
+    play: [{ do: 'ascend' }], text: 'Breakthrough: an ally cultivator advances a realm if ready.' }),
   C({ id: 'heavens_trial', name: 'Ascension Under Heaven\'s Trial', type: 'ritual', pol: 'yin', cost: 3, need: 'allyCultivator',
     play: [{ do: 'ascend', force: true }, { do: 'damage', to: 'ally', n: 3 }], text: 'Forced breakthrough ignoring Cultivation, then the unit takes 3.' }),
 ];

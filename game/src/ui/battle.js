@@ -110,7 +110,7 @@ export function mountBattle(root, opts) {
       for (let p = 0; p < 2; p += 1) {
         const fm = s.players[p].fm[l];
         const f = el('div', `fm ${p === 0 ? 'mine' : 'foe'}`);
-        if (fm) { const c = card(fm); f.innerHTML = `<div class="fmart">${cardArt(c)}</div><small>${esc(c.name.replace(' Formation', '').replace(' Array', '').slice(0, 14))}</small>`; f.title = `${c.name}: ${c.text}`; f.dataset.fm = `${p}-${l}`; } else { f.style.opacity = '.35'; f.innerHTML = '<span style="font-size:11px">阵<br>Formation</span>'; }
+        if (fm) { const c = card(fm); f.innerHTML = `<div class="fmart">${cardArt(c)}</div><small>${esc(c.name.replace(' Formation', '').replace(' Array', ''))}</small>`; f.title = `${c.name}: ${c.text}`; f.dataset.fm = `${p}-${l}`; } else { f.style.opacity = '.35'; f.innerHTML = '<span style="font-size:11px">阵<br>Formation</span>'; }
         lane.appendChild(f);
       }
       for (const p of [1, 0]) {
@@ -130,7 +130,7 @@ export function mountBattle(root, opts) {
             const dmg = other && !other.frozen ? other.amount : 0;
             const b = el('div', 'preview');
             b.classList.add(p === 0 ? 'mine' : 'foe');
-            if (pre.dies[p][l]) { b.classList.add('dmg'); b.textContent = `☠ dies (−${dmg})`; } else if (dmg > 0) { b.classList.add('dmg'); b.textContent = `−${dmg}`; } else if (mine?.frozen) { b.classList.add('frz'); b.textContent = '❄ skips attack'; } else { b.classList.add('safe'); b.textContent = '✓'; }
+            if (pre.dies[p][l]) { b.classList.add('dmg'); b.textContent = `☠ −${dmg}`; } else if (dmg > 0) { b.classList.add('dmg'); b.textContent = `−${dmg}`; } else if (mine?.frozen) { b.classList.add('frz'); b.textContent = '❄ skips attack'; } else { b.classList.add('safe'); b.textContent = '✓'; }
             b.title = 'Combat preview: damage this unit will take if both players pass now.';
             lane.appendChild(b);
           }
@@ -148,8 +148,8 @@ export function mountBattle(root, opts) {
 
     // masters, talismans, wheel
     view.appendChild(masterPanel(FOE, 8, 8));
-    view.appendChild(talismanSlots(FOE, 8, 134));
-    const wheel = el('div'); wheel.style.cssText = 'position:absolute;left:6px;top:226px;width:156px;';
+    view.appendChild(talismanSlots(FOE, 8, 156));
+    const wheel = el('div'); wheel.style.cssText = 'position:absolute;left:6px;top:248px;width:156px;';
     wheel.innerHTML = cycleWheel(s.veins, 156);
     wheel.title = 'Wu Xing: a new element set on a vein reacts by how it relates to the old one. Green: generation (boon). Red: overcoming (strike).';
     view.appendChild(wheel);
@@ -157,7 +157,7 @@ export function mountBattle(root, opts) {
     view.appendChild(masterPanel(0, 8, 520));
     const lbl = el('div'); lbl.style.cssText = 'position:absolute;left:8px;top:410px;font-size:11px;color:var(--parch2)'; lbl.textContent = `Your talismans · deck ${s.players[0].deck.length}`;
     view.appendChild(lbl);
-    const lbl2 = el('div'); lbl2.style.cssText = 'position:absolute;left:8px;top:210px;font-size:11px;color:var(--parch2)'; lbl2.textContent = `Their deck ${s.players[1].deck.length}`;
+    const lbl2 = el('div'); lbl2.style.cssText = 'position:absolute;left:8px;top:230px;font-size:11px;color:var(--parch2)'; lbl2.textContent = `Their deck ${s.players[1].deck.length}`;
     view.appendChild(lbl2);
 
     // enemy hand
